@@ -1,0 +1,17 @@
+{
+  "name": "okey101-plus",
+  "version": "1.0.0",
+  "description": "Gerçek 101 Okey Plus - çok oyunculu, TURN destekli sesli sohbet",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "uuid": "^9.0.1",
+    "node-fetch": "^3.3.2"
+  }
+}

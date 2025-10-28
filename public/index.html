@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>101 Okey Plus — Çok Oyunculu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">101 Okey Plus</div>
+  <div class="actions">
+    <button id="btnSound">🔊 Ses Açık</button>
+    <button id="btnMic">🎤 Mikrofon Aç</button>
+  </div>
+</header>
+
+<main>
+  <!-- Lobi -->
+  <section id="lobby" class="panel">
+    <h2>Oda Kur / Katıl</h2>
+    <div class="row">
+      <input id="name" placeholder="Adın (örn: Burak)"/>
+      <button id="create">Yeni Oda Kur</button>
+    </div>
+    <div class="row">
+      <input id="roomCode" placeholder="Oda Kodu (AB12C)"/>
+      <button id="join">Odaya Katıl</button>
+    </div>
+    <div class="row">
+      <label class="chk"><input id="optKat" type="checkbox"/> Katlamalı</label>
+      <label class="chk"><input id="optCezali" type="checkbox"/> Cezalı</label>
+    </div>
+    <div id="lobbyInfo" class="hint"></div>
+  </section>
+
+  <!-- Oyun -->
+  <section id="game" class="hidden">
+    <div class="hud">
+      <div id="roomLabel"></div>
+      <div class="hud-actions">
+        <button id="btnStart" class="hidden">Oyunu Başlat</button>
+        <button id="btnLeave">Masadan Çık</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="table wood">
+        <div id="playersTop" class="players"></div>
+        <div id="board">
+          <div class="center">
+            <div class="infoBox">
+              <div>Gösterge</div>
+              <div id="indicator" class="tile"></div>
+              <div>Okey</div>
+              <div id="okey" class="tile"></div>
+            </div>
+            <div class="piles">
+              <div class="pile">
+                <div class="pile-header">Atık</div>
+                <div id="discard" class="pile-box"></div>
+              </div>
+              <div class="pile">
+                <div class="pile-header">Deste</div>
+                <div id="deck" class="pile-box">🂠</div>
+              </div>
+            </div>
+          </div>
+          <div id="tableArea"></div>
+        </div>
+        <div id="playersBottom" class="players"></div>
+      </div>
+
+      <aside class="side">
+        <div class="panel">
+          <h3>Sohbet</h3>
+          <div id="chatBox" class="chat"></div>
+          <div class="row">
+            <input id="msg" placeholder="Mesaj yaz..."/>
+            <button id="send">Gönder</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Per Aç</h3>
+          <div class="row">
+            <input id="meldInput" placeholder="run: 12,13,14 | set: 21,35,40"/>
+            <button id="btnOpen">Aç</button>
+          </div>
+          <div class="hint">Taşların köşesinde id yazıyor. Virgülle id gir.</div>
+        </div>
+
+        <div class="panel">
+          <h3>Sesli Sohbet</h3>
+          <div id="audios"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/simple-peer@9.11.1/simplepeer.min.js"></script>
+<script src="webrtc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
